@@ -6,6 +6,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8765", "--directory", "vibe-coding-meetup"],
       "port": 8765
+    },
+    {
+      "name": "clone-compare",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8731", "--bind", "127.0.0.1", "--directory", "clone-practice/dona-d-ribbon-ring"],
+      "port": 8731
     }
   ]
 }

@@ -1,0 +1,3 @@
+/Users/gyeolyee_work/AI practice/ad-fivenplus/codex-assets/D/d-infinity.png
+/Users/gyeolyee_work/AI practice/ad-fivenplus/codex-assets/D/d-sparkle.png
+/Users/gyeolyee_work/AI practice/ad-fivenplus/codex-assets/D/d-shade.png

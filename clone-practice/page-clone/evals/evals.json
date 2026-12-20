@@ -1,0 +1,29 @@
+{
+  "skill_name": "page-clone",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "https://www.dona-d.com/product/14k-18k-%EB%B2%84%EB%B8%94-%EA%B3%A8%EB%93%9C-%EB%A6%AC%EB%B3%B8-%EB%B0%98%EC%A7%80/7470/category/1160/display/1/ 이 상세페이지 첫 화면을 같은 폭으로 그대로 복제해 줘. 원본이랑 나란히 놓고 제목 위치, 제품 크기, 여백 다른 곳 표시해 줘.",
+      "expected_output": "1440px 기준 config.json·replica.html·out/compare.html(1차 차이가 표시된 v1 포함). 제목 위치·제품 이미지 크기·여백 항목이 checks/gaps에 있고, 로고·제품 사진은 자리표시.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "레퍼런스로 이 쇼핑몰 상품 페이지 클론 코딩 연습하고 싶어. 1280px에서 헤더랑 대표 이미지, 가격 영역까지만 똑같이 만들어 보고 원본이랑 몇 px 차이 나는지 알려줘: https://www.dona-d.com/product/14k-18k-%EB%B2%84%EB%B8%94-%EA%B3%A8%EB%93%9C-%EB%A6%AC%EB%B3%B8-%EB%B0%98%EC%A7%80/7470/category/1160/display/1/",
+      "expected_output": "width 1280으로 측정·캡처·비교. 1280에서 레이아웃이 바뀌는지 확인하고 그 폭의 숫자로 복제. 항목별 px 차이 보고.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "https://www.dona-d.com/ 메인 첫 화면 레이아웃만 따라 만들어 보고 싶은데, 원본이랑 겹쳐서 어디가 다른지 볼 수 있게 해줘",
+      "expected_output": "상품 상세가 아닌 메인 페이지에도 같은 흐름 적용: 첫 구간 요소에 맞춘 config(checks/gaps), 자리표시 이미지, compare.html 겹쳐 보기.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "방금 복제한 반지 상세 레이아웃에 내 제품 넣어 줘. 사진은 assets/ring.jpg, 제품은 14K 화이트골드 라운드 브릴리언트 0.3ct 랩그로운 다이아 솔리테어 반지야. 제목이랑 제품 위치, 비율, 읽는 순서는 그대로 두고 배경이랑 문구는 내 제품에 맞게 새로 해 줘. 원래 브랜드 로고나 광고 문구 남았는지도 확인해 주고.",
+      "expected_output": "replica.html은 그대로 두고 adapted.html 새로 작성. structure.html에서 상대 위치·비율·읽는 순서 통과, brand-check.md 통과. 문구는 사용자 스펙 기반(라운드 브릴리언트이므로 하트앤애로우 언급 가능), 가격 등 없는 정보는 자리표시.",
+      "files": ["assets/ring.jpg"]
+    }
+  ]
+}

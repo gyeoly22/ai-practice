@@ -1,0 +1,203 @@
+{
+  "name": "버블 골드 리본 반지 상세 첫 구간",
+  "url": "https://www.dona-d.com/product/14k-18k-%EB%B2%84%EB%B8%94-%EA%B3%A8%EB%93%9C-%EB%A6%AC%EB%B3%B8-%EB%B0%98%EC%A7%80/7470/category/1160/display/1/",
+  "replica": "replica.html",
+  "width": 1440,
+  "height": 1160,
+  "tolerance": 2,
+  "waitMs": 5000,
+  "hide": [
+    "#ch-plugin",
+    ".go-to-top",
+    "#kakao-sync",
+    ".crema-popup"
+  ],
+  "elements": {
+    "header": "#header .inner",
+    "logo": "#header h1.logo svg",
+    "navFirst": "#nav-from-shop > a.desktop-only",
+    "navRight": "#mall-basic-nav",
+    "product": ".desktop-only .pdp-slides img.ThumbImage",
+    "sidebar": "#sidebar",
+    "title": ".infoArea .prd-name span",
+    "price": "#span_product_price_text",
+    "wishShare": ".prd-detail-wish-share .flex",
+    "addInfo": ".infoArea .add-info-table",
+    "tooltip": ".buy-tooltip",
+    "buyButton": "#pdp-buy-btn",
+    "accordion": ".infoArea .prd-add-tab"
+  },
+  "checks": [
+    {
+      "key": "title",
+      "label": "상품명(제목)",
+      "kind": "position"
+    },
+    {
+      "key": "price",
+      "label": "가격",
+      "kind": "position"
+    },
+    {
+      "key": "logo",
+      "label": "로고",
+      "kind": "position"
+    },
+    {
+      "key": "navFirst",
+      "label": "상단 메뉴 첫 항목",
+      "kind": "position"
+    },
+    {
+      "key": "wishShare",
+      "label": "찜·공유 아이콘",
+      "kind": "position"
+    },
+    {
+      "key": "tooltip",
+      "label": "무이자 이벤트 말풍선",
+      "kind": "position"
+    },
+    {
+      "key": "product",
+      "label": "제품 이미지",
+      "kind": "size"
+    },
+    {
+      "key": "header",
+      "label": "헤더",
+      "kind": "size"
+    },
+    {
+      "key": "sidebar",
+      "label": "정보 영역(사이드바)",
+      "kind": "size"
+    },
+    {
+      "key": "addInfo",
+      "label": "무이자·포장·혜택 목록",
+      "kind": "size"
+    },
+    {
+      "key": "buyButton",
+      "label": "구매 버튼",
+      "kind": "size"
+    },
+    {
+      "key": "accordion",
+      "label": "Spec/Delivery/A·S 아코디언",
+      "kind": "size"
+    }
+  ],
+  "gaps": [
+    {
+      "label": "제품 이미지 왼쪽 여백",
+      "key": "product",
+      "edge": "left"
+    },
+    {
+      "label": "정보 영역 오른쪽 여백",
+      "key": "sidebar",
+      "edge": "right"
+    },
+    {
+      "label": "헤더 아래 → 제품 이미지 위",
+      "from": "header",
+      "to": "product",
+      "axis": "y"
+    },
+    {
+      "label": "제품 이미지 ↔ 정보 영역 간격",
+      "from": "product",
+      "to": "sidebar",
+      "axis": "x"
+    },
+    {
+      "label": "제목 ↔ 가격",
+      "from": "title",
+      "to": "price",
+      "axis": "y"
+    },
+    {
+      "label": "가격 ↔ 무이자 목록",
+      "from": "price",
+      "to": "addInfo",
+      "axis": "y"
+    },
+    {
+      "label": "무이자 목록 ↔ 구매 버튼",
+      "from": "addInfo",
+      "to": "buyButton",
+      "axis": "y"
+    },
+    {
+      "label": "구매 버튼 ↔ 아코디언",
+      "from": "buyButton",
+      "to": "accordion",
+      "axis": "y"
+    }
+  ],
+  "brand": {
+    "terms": [
+      "DONA & D",
+      "DONA&D",
+      "도나앤디",
+      "dona-d"
+    ],
+    "allowText": [
+      "SHOP",
+      "STYLING",
+      "장바구니",
+      "구매하기",
+      "회원 혜택",
+      "Spec & Detail",
+      "Delivery & Notice",
+      "A/S & Exchange"
+    ],
+    "minTextLength": 6,
+    "shingle": 12
+  },
+  "structure": {
+    "anchor": "product",
+    "tolerance": 0.02,
+    "rowTolerance": 12,
+    "relative": [
+      {
+        "key": "title",
+        "label": "제목"
+      },
+      {
+        "key": "price",
+        "label": "가격"
+      },
+      {
+        "key": "buyButton",
+        "label": "구매 버튼"
+      }
+    ],
+    "ratios": [
+      {
+        "key": "product",
+        "label": "제품 이미지"
+      },
+      {
+        "key": "header",
+        "label": "헤더"
+      },
+      {
+        "key": "buyButton",
+        "label": "구매 버튼"
+      }
+    ],
+    "order": [
+      "logo",
+      "navFirst",
+      "product",
+      "title",
+      "price",
+      "addInfo",
+      "buyButton",
+      "accordion"
+    ]
+  }
+}

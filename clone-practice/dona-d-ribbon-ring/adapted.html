@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>랩다이아몬드 4프롱 이터널 선샤인 반지 (1~1.5캐럿) | FIVE&amp;PLUS</title>
+<meta name="description" content="D컬러 VVS2 이상 랩그로운 다이아몬드 1.00ct 또는 1.50ct를 4프롱으로 세운 솔리테어 반지. 14K·18K·PT 중 선택, 주문제작 약 3주.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+KR:wght@400;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo.css" rel="stylesheet">
+<style>
+  /* 뼈대(크기·위치)는 replica.html 숫자 그대로, 색·글꼴·연출만 제품 사진 톤에서 새로 정함
+     사진 톤: 상단 배경 #695d54 → 하단 #dbcfc7, 밴드 #725a42 */
+  :root {
+    --ink: #2b231d;        /* 본문 글자: 짙은 브라운 */
+    --sub: #7d6e62;        /* 보조 글자 */
+    --paper: #f7f3ee;      /* 페이지 배경: 따뜻한 아이보리 */
+    --line: #e2d8ce;
+    --gold: #9a7a58;       /* 포인트: 밴드 색을 밝힌 샴페인 골드 */
+    --photo-top: #695d54;
+    --photo-bottom: #dbcfc7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 400 14px/21px Outfit, "Spoqa Han Sans Neo", -apple-system, "Apple SD Gothic Neo", sans-serif; color: var(--ink); background: var(--paper); }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  .header { position: fixed; inset: 0 0 auto; height: 70px; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 10; }
+  .header-in { position: relative; height: 69px; padding: 0 50px; display: flex; align-items: center; justify-content: space-between; }
+  .gnb { display: flex; gap: 30px; }
+  .gnb a { line-height: 21px; letter-spacing: .04em; }
+  .logo { position: absolute; left: 50%; top: 25px; transform: translateX(-50%); width: 160px; height: 19px;
+          display: grid; place-items: center; font: 600 19px/1 "Cormorant Garamond", serif; letter-spacing: .16em; color: var(--ink); white-space: nowrap; }
+  .util { display: flex; align-items: center; gap: 30px; height: 69px; }
+  .util svg { display: block; }
+  .cart { position: relative; }
+  .cart em { position: absolute; top: -6px; right: -8px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold);
+             font: 500 8px/12px Outfit, sans-serif; color: #fff; text-align: center; font-style: normal; }
+
+  .pdp { width: 1273px; margin: 0 auto; padding-top: 120px; display: flex; }
+  .gallery-col { width: 891px; }
+  /* 정사각 사진을 세로 박스(819×1024)에 자르지 않고 넣는다: 위·아래는 사진 가장자리 색으로 이어 붙이고 경계를 흐린다 */
+  .gallery { position: relative; width: 819px; height: 1024px; overflow: hidden;
+             background: linear-gradient(to bottom, var(--photo-top) 0, var(--photo-top) 103px, var(--photo-bottom) 921px, var(--photo-bottom) 100%); }
+  .gallery img { position: absolute; left: 0; top: 102px; width: 819px; height: 819px; display: block;
+                 -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+                         mask-image: linear-gradient(to bottom, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%); }
+  .pager { position: absolute; left: 349px; bottom: 20px; width: 120px; height: 2px; background: rgba(43,35,29,.18); }
+  .pager::before { content: ""; position: absolute; left: 0; top: 0; width: 20px; height: 2px; background: var(--ink); }
+
+  .side { position: relative; width: 382px; align-self: flex-start; padding-bottom: 25px; }
+  .prd-name { padding-top: 2px; height: 21px; }
+  .prd-name span { display: inline-block; line-height: 18px; font-family: "Noto Serif KR", serif; font-weight: 600; letter-spacing: -.01em; }
+  .wish-share { position: absolute; top: 2px; right: 0; display: flex; gap: 20px; }
+  .price { display: table; margin-top: 10px; font-size: 21px; font-weight: 600; line-height: 31.5px; height: 32px; color: var(--ink); white-space: nowrap; }
+  .price s, .price em { line-height: 1; }
+  .price s { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--sub); }
+  .price em { margin-left: 6px; font-size: 13px; font-weight: 600; font-style: normal; color: #a4553c; }
+
+  .add-info { margin-top: 10px; padding-bottom: 10px; font-size: 12px; }
+  .add-info .row { display: flex; align-items: center; }
+  .add-info .row + .row { margin-top: 10px; }
+  .add-info .r1 { height: 21px; gap: 15px; }
+  .add-info .r2, .add-info .r3 { height: 18px; gap: 15px; }
+  .add-info .k { width: 54px; color: var(--sub); }
+  .add-info .r3 svg { margin-left: -5px; }
+
+  .buy-wrap { position: relative; margin-top: 40px; }
+  .tip { position: absolute; left: 75px; top: -18px; width: 232px; height: 22px; padding: 4px 12px; border-radius: 20px; background: #efe4d8;
+         color: #7a5a3c; font-size: 12px; font-weight: 600; line-height: 14.4px; white-space: nowrap; text-align: center; }
+  .tip::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: #efe4d8; }
+  .buy { display: flex; justify-content: center; align-items: center; gap: 12px; height: 48px; background: var(--ink); color: #f7efe6; letter-spacing: .04em; }
+  .buy span:nth-child(2) { color: var(--gold); }
+
+  .acc { margin-top: 60px; }
+  .acc li { position: relative; padding: 15px 0; line-height: 18px; font-size: 12px; border-bottom: 1px solid var(--line); }
+  .acc li::before, .acc li::after { content: ""; position: absolute; right: 0; top: 19px; width: 9px; height: 1px; background: var(--gold); }
+  .acc li::after { right: 4px; top: 15px; width: 1px; height: 9px; }
+</style>
+</head>
+<body>
+  <header class="header" data-clone="header">
+    <div class="header-in">
+      <ul class="gnb">
+        <li><a href="#" data-clone="navFirst">랩다이아</a></li>
+        <li><a href="#">웨딩&amp;커플</a></li>
+        <li><a href="#">리세팅&amp;커스텀</a></li>
+        <li><a href="#">쇼룸 안내</a></li>
+      </ul>
+      <div class="logo" data-clone="logo">FIVE&amp;PLUS</div>
+      <ul class="util" data-clone="navRight">
+        <li><svg width="17" height="16" viewBox="0 0 17 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6.8" cy="6.8" r="5.8"/><path d="M11 11l5 4.5"/></svg></li>
+        <li><svg width="17" height="18" viewBox="0 0 17 18" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8.5" cy="5" r="4"/><path d="M1 17.3c.6-3.8 3.6-6 7.5-6s6.9 2.2 7.5 6"/></svg></li>
+        <li class="cart"><svg width="15" height="17" viewBox="0 0 15 17" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 6h13v10H1z"/><path d="M4.5 6V4a3 3 0 0 1 6 0v2"/></svg><em>0</em></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="pdp">
+    <div class="gallery-col">
+      <div class="gallery" data-clone="product">
+        <img src="assets/round-solitaire.webp" alt="랩다이아몬드 4프롱 이터널 선샤인 반지 정면 — 라운드 랩그로운 다이아몬드를 4개의 프롱으로 세운 솔리테어">
+        <span class="pager"></span>
+      </div>
+    </div>
+
+    <aside class="side" data-clone="sidebar">
+      <div class="prd-name"><span data-clone="title">랩다이아몬드 4프롱 이터널 선샤인 반지</span></div>
+      <div class="wish-share" data-clone="wishShare">
+        <svg width="15" height="14" viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7.5 13S1 9 1 4.5A3.3 3.3 0 0 1 7.5 3a3.3 3.3 0 0 1 6.5 1.5C14 9 7.5 13 7.5 13z"/></svg>
+        <svg width="13" height="14" viewBox="0 0 13 14" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="10.5" cy="2.5" r="1.8"/><circle cx="2.5" cy="7" r="1.8"/><circle cx="10.5" cy="11.5" r="1.8"/><path d="M4 6.2l5-2.8M4 7.8l5 2.8"/></svg>
+      </div>
+      <strong class="price" data-clone="price">1,254,000원<s>2,090,000원</s><em>40%</em></strong>
+
+      <div class="add-info" data-clone="addInfo">
+        <div class="row r1"><span class="k">스톤</span><span>랩그로운 라운드 1.00 / 1.50ct · D컬러 · VVS2 이상</span></div>
+        <div class="row r2"><span class="k">소재</span><span>14K · 18K · PT 중 선택</span></div>
+        <div class="row r3"><span class="k">제작</span><span>주문제작 약 3주 · 무료 배송</span><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+
+      <div class="buy-wrap">
+        <div class="tip" data-clone="tooltip">✔ 1.00ct 기준 40% 할인 적용가</div>
+        <a href="#" class="buy" data-clone="buyButton"><span>장바구니</span><span>|</span><span>구매하기</span></a>
+      </div>
+
+      <ul class="acc" data-clone="accordion">
+        <li>스톤 · 소재 상세</li>
+        <li>제작 · 배송 · 사이즈 안내</li>
+        <li>A/S · 교환 안내</li>
+      </ul>
+    </aside>
+  </main>
+</body>
+</html>

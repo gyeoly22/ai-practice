@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+.canvas{position:relative;width:1080px;height:1350px;overflow:hidden;
+  background:linear-gradient(180deg,#DDE3EA 0%,#E0E4E8 40%,#E4E2DF 70%,#E8E4DF 100%);}
+.glow{position:absolute;left:380px;top:-260px;width:900px;height:700px;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.55),rgba(255,255,255,0) 65%);}
+.photo{position:absolute;left:500px;top:690px;width:500px;height:625px;
+  background:url(../../assets/angle-lightgray.jpg) center/cover no-repeat;
+  filter:brightness(1.32) saturate(.8) contrast(.95);
+  -webkit-mask-image:radial-gradient(ellipse 44% 40% at 50% 57%,#000 50%,rgba(0,0,0,.5) 72%,transparent 100%);
+  mask-image:radial-gradient(ellipse 44% 40% at 50% 57%,#000 50%,rgba(0,0,0,.5) 72%,transparent 100%);}
+.snow{position:absolute;left:0;top:0;width:1080px;height:960px;pointer-events:none}
+.snow i{position:absolute;border-radius:50%;background:#fff}
+.copy{position:absolute;left:110px;top:120px;display:flex;flex-direction:row-reverse;gap:44px;
+  font-family:"AppleMyungjo",serif;color:#2E3440;}
+.copy p{writing-mode:vertical-rl;font-size:66px;line-height:1;letter-spacing:.04em;}
+.copy p.second{margin-top:120px}
+.line{position:absolute;left:110px;top:1052px;width:1px;height:70px;background:#B89B72}
+.caption{position:absolute;left:136px;top:1050px;font-family:"Apple SD Gothic Neo",sans-serif;color:#2E3440}
+.caption .t1{font-size:24px;font-weight:600;letter-spacing:.02em}
+.caption .t2{font-size:20px;margin-top:14px;color:#5A6170;letter-spacing:.02em}
+.brand{position:absolute;right:60px;bottom:60px;font-family:"Apple SD Gothic Neo",sans-serif;
+  font-size:16px;letter-spacing:.32em;color:#2E3440;opacity:.8}
+</style></head><body>
+<div class="canvas">
+  <div class="glow"></div>
+  <div class="photo"></div>
+  <div class="snow" id="snow"></div>
+  <div class="copy">
+    <p>새해 첫날,</p>
+    <p class="second">묻고 싶은 말이 있다면</p>
+  </div>
+  <div class="line"></div>
+  <div class="caption">
+    <div class="t1">랩다이아몬드 이터널 선샤인 1.00ct</div>
+    <div class="t2">네 개의 프롱이 높이 받친 단 하나의 빛</div>
+  </div>
+  <div class="brand">FIVE&amp;PLUS</div>
+</div>
+<script>
+// deterministic snow (seeded LCG)
+let s=20270101;const r=()=>(s=(s*1664525+1013904223)%4294967296)/4294967296;
+const box=document.getElementById('snow');let h='';
+for(let k=0;k<140;k++){
+  const x=r()*1080, y=Math.pow(r(),1.25)*930, big=r();
+  const d= big>.93? 9+r()*5 : big>.7? 5+r()*3 : 2+r()*3;
+  const o=(.45+r()*.5).toFixed(2), b=d>8?'filter:blur(1.5px);':'';
+  h+=`<i style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${d.toFixed(1)}px;height:${d.toFixed(1)}px;opacity:${o};${b}box-shadow:0 0 ${(d*.8).toFixed(1)}px rgba(255,255,255,.8)"></i>`;
+}
+box.innerHTML=h;
+</script>
+</body></html>

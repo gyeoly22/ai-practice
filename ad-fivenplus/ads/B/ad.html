@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#151515}
+.canvas{position:relative;width:1080px;height:1350px;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 52%, rgba(255,255,255,.05), rgba(0,0,0,0) 70%),
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px) 0 0/54px 54px,
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px) 0 0/54px 54px,
+    #151515;
+  font-family:"Apple SD Gothic Neo",sans-serif;color:#F2EEE6}
+.head{position:absolute;top:66px;left:60px;right:60px;text-align:center}
+.head h1{font-family:"AppleMyungjo",serif;font-weight:400;font-size:78px;letter-spacing:-1px;line-height:1.1;color:#F2EEE6}
+.head p{margin-top:20px;font-size:28px;font-weight:600;letter-spacing:3px;color:#C9A86A}
+/* loupe */
+.loupe{position:absolute;left:140px;top:300px;width:800px;height:800px;border-radius:50%;
+  background:conic-gradient(from 210deg,#0c0c0c,#4a4a4c,#1a1a1b,#2e2e30,#6a6a6d,#202022,#0c0c0c,#3c3c3e,#0c0c0c);
+  box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 2px #0a0a0a, inset 0 2px 2px rgba(255,255,255,.25)}
+.loupe::before{content:"";position:absolute;inset:14px;border-radius:50%;
+  background:linear-gradient(160deg,#2a2a2c,#0b0b0b 55%,#38383a);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.18)}
+.lens{position:absolute;inset:30px;border-radius:50%;overflow:hidden;background:#8a837c;
+  box-shadow:inset 0 0 0 2px #000, inset 0 0 40px 10px rgba(0,0,0,.55)}
+.lens img{position:absolute;width:1980px;height:1980px;left:-636px;top:-660px}
+.lens::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 100%),
+             linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,0) 35%);}
+svg.ov{position:absolute;left:0;top:0;width:1080px;height:1350px;pointer-events:none}
+.lab{position:absolute;font-family:"Menlo",monospace;font-size:19px;letter-spacing:1.5px;color:#C9A86A;white-space:nowrap}
+.lab small{display:block;font-size:13px;color:rgba(242,238,230,.5);letter-spacing:2px;margin-bottom:6px}
+.foot{position:absolute;left:60px;right:60px;bottom:64px;text-align:center}
+.foot h2{font-size:36px;font-weight:600;letter-spacing:-.5px;color:#F2EEE6}
+.foot p{margin-top:14px;font-size:22px;color:rgba(242,238,230,.68);letter-spacing:.5px}
+.foot p b{color:#C9A86A;font-weight:400;margin:0 12px}
+.brand{margin-top:22px;font-family:"Menlo",monospace;font-size:16px;letter-spacing:6px;color:rgba(242,238,230,.55)}
+</style></head><body>
+<div class="canvas">
+  <div class="head">
+    <h1>확대해도 같은 대답</h1>
+    <p>1.00ct · D컬러 · VVS2 이상</p>
+  </div>
+
+  <div class="loupe"><div class="lens"><img src="../../assets/hero-gray.png" alt=""></div></div>
+
+  <svg class="ov" viewBox="0 0 1080 1350">
+    <g stroke="#C9A86A" fill="none" stroke-width="1.5">
+      <!-- outer scale ticks drawn by script below -->
+      <g id="ticks" opacity=".55"></g>
+      <!-- reticle -->
+      <g opacity=".35" stroke-width="1">
+        <line x1="540" y1="350" x2="540" y2="470"/><line x1="540" y1="930" x2="540" y2="1050"/>
+        <line x1="190" y1="700" x2="310" y2="700"/><line x1="770" y1="700" x2="890" y2="700"/>
+      </g>
+      <!-- callout leaders -->
+      <polyline points="70,372 250,372 420,535"/>
+      <polyline points="1010,372 830,372 690,520"/>
+      <polyline points="70,1040 290,1040 410,860"/>
+      <polyline points="1010,1040 830,1040 746,905"/>
+    </g>
+    <g fill="#C9A86A">
+      <circle cx="420" cy="535" r="5"/><circle cx="690" cy="520" r="5"/>
+      <circle cx="410" cy="860" r="5"/><circle cx="746" cy="905" r="5"/>
+    </g>
+    <g fill="none" stroke="#C9A86A" stroke-width="1" opacity=".6">
+      <circle cx="420" cy="535" r="11"/><circle cx="690" cy="520" r="11"/>
+      <circle cx="410" cy="860" r="11"/><circle cx="746" cy="905" r="11"/>
+    </g>
+  </svg>
+
+  <div class="lab" style="left:70px;top:316px"><small>WEIGHT</small>1.00 ct</div>
+  <div class="lab" style="right:70px;top:316px;text-align:right"><small>GRADE</small>COLOR · D</div>
+  <div class="lab" style="left:70px;top:984px"><small>GRADE</small>CLARITY · VVS2+</div>
+  <div class="lab" style="right:70px;top:984px;text-align:right"><small>SETTING</small>4-PRONG</div>
+
+  <div class="foot">
+    <h2>랩다이아몬드 4프롱 이터널 선샤인 반지</h2>
+    <p>14K · 18K · PT 선택<b>|</b>1.50ct 옵션 동일 등급</p>
+    <div class="brand">FIVE&amp;PLUS</div>
+  </div>
+</div>
+<script>
+const g=document.getElementById('ticks'),cx=540,cy=700;
+for(let i=0;i<120;i++){const a=i*Math.PI/60,long=i%10===0,r1=412,r2=long?432:422;
+ const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+ l.setAttribute('x1',cx+r1*Math.cos(a));l.setAttribute('y1',cy+r1*Math.sin(a));
+ l.setAttribute('x2',cx+r2*Math.cos(a));l.setAttribute('y2',cy+r2*Math.sin(a));
+ l.setAttribute('stroke-width',long?1.6:0.9);g.appendChild(l);}
+</script>
+</body></html>
