@@ -1,0 +1,19 @@
+# 비밀값 / 환경 변수
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+.claude/settings.local.json
+
+# 의존성 / 빌드 결과
+node_modules/
+dist/
+build/
+
+# OS / 에디터
+.DS_Store
+.vscode/
+.idea/
+*.log

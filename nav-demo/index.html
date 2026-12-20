@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반응형 내비게이션 데모 — 좌측 레일 ↔ 하단 바</title>
+<style>
+  :root {
+    --nav-w: 72px;
+    --bar-h: 64px;
+    --ink: #111;
+    --muted: #767676;
+    --bg: #fff;
+    --hover: #efefef;
+    --accent: #e60023;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  /* ---------- 내비게이션: 기본(≥768px) = 좌측 세로 레일 ---------- */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: var(--nav-w);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 0;
+    border-right: 1px solid #e9e9e9;
+    background: var(--bg);
+    z-index: 10;
+  }
+  .nav .logo {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: grid; place-items: center;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .nav a {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav a:hover { background: var(--hover); }
+  .nav a[aria-current="page"] { background: var(--ink); color: #fff; }
+  .nav svg { width: 24px; height: 24px; }
+  .nav .label { display: none; }
+  .nav .spacer { flex: 1; }
+
+  main {
+    margin-left: var(--nav-w);
+    padding: 16px;
+  }
+
+  /* ---------- 상단 검색 ---------- */
+  .search {
+    position: sticky; top: 0;
+    background: var(--bg);
+    padding: 8px 0 16px;
+    z-index: 5;
+  }
+  .search input {
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: 24px;
+    background: #f1f1f1;
+    padding: 0 20px;
+    font-size: 16px;
+  }
+
+  /* ---------- 메이슨리 그리드 ---------- */
+  .grid { columns: 236px; column-gap: 16px; }
+  .card {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .card .img { width: 100%; }
+  .card p { margin: 6px 4px 0; font-size: 13px; color: var(--muted); }
+
+  /* ---------- 768px 미만: 하단 탭 바로 전환 ---------- */
+  @media (max-width: 767.98px) {
+    .nav {
+      top: auto; right: 0; bottom: 0; left: 0;
+      width: auto;
+      height: calc(var(--bar-h) + env(safe-area-inset-bottom));
+      padding: 0 8px env(safe-area-inset-bottom);
+      flex-direction: row;
+      justify-content: space-around;
+      gap: 0;
+      border-right: 0;
+      border-top: 1px solid #e9e9e9;
+      box-shadow: 0 -2px 8px rgba(0,0,0,.04);
+    }
+    .nav .logo, .nav .spacer, .nav .desktop-only { display: none; }
+    .nav a {
+      flex: 1;
+      height: 52px;
+      border-radius: 10px;
+      grid-template-rows: 24px auto;
+      gap: 2px;
+      align-content: center;
+    }
+    .nav a[aria-current="page"] { background: none; color: var(--ink); }
+    .nav a[aria-current="page"] .label { font-weight: 700; }
+    .nav a:not([aria-current="page"]) { color: var(--muted); }
+    .nav .label { display: block; font-size: 11px; }
+
+    main {
+      margin-left: 0;
+      padding: 8px 8px calc(var(--bar-h) + 16px + env(safe-area-inset-bottom));
+    }
+    .grid { columns: 2; column-gap: 8px; }
+    .card { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="주 메뉴">
+  <div class="logo" aria-hidden="true">P</div>
+  <a href="#" aria-current="page" title="홈">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h6v-6h2v6h6v-9h3z"/></svg>
+    <span class="label">홈</span>
+  </a>
+  <a href="#" title="탐색">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="currentColor"/></svg>
+    <span class="label">탐색</span>
+  </a>
+  <a href="#" title="만들기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+    <span class="label">만들기</span>
+  </a>
+  <a href="#" title="알림">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+    <span class="label">알림</span>
+  </a>
+  <a href="#" title="메시지">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>
+    <span class="label">메시지</span>
+  </a>
+  <div class="spacer"></div>
+  <a href="#" class="desktop-only" title="설정">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+    <span class="label">설정</span>
+  </a>
+</nav>
+
+<main>
+  <div class="search"><input type="search" placeholder="검색" aria-label="검색"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+  // 높이가 제각각인 플레이스홀더 카드로 메이슨리 피드를 채움
+  const grid = document.getElementById('grid');
+  const hues = [8, 28, 48, 140, 190, 220, 260, 300, 330];
+  for (let i = 0; i < 30; i++) {
+    const h = 160 + ((i * 97) % 220);
+    const hue = hues[i % hues.length];
+    grid.insertAdjacentHTML('beforeend',
+      `<div class="card"><div class="img" style="height:${h}px;background:hsl(${hue} 55% 78%);border-radius:16px"></div><p>아이디어 ${i + 1}</p></div>`);
+  }
+</script>
+</body>
+</html>

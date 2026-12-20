@@ -1,0 +1,98 @@
+/* 색상·글꼴 등 공통 값 */
+:root {
+  --bg: #f7f5ff;
+  --card: #ffffff;
+  --text: #1f1b2e;
+  --muted: #6b6480;
+  --accent: #6c4cf5;
+  --accent-dark: #5536d8;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* 상단 소개 영역 */
+.hero {
+  text-align: center;
+  padding: 72px 16px 56px;
+  background: linear-gradient(135deg, #6c4cf5, #b84cf5);
+  color: #fff;
+}
+.eyebrow { letter-spacing: 0.2em; font-size: 0.8rem; opacity: 0.85; margin: 0; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 8px 0; }
+.lead { max-width: 520px; margin: 0 auto 16px; opacity: 0.95; }
+.countdown { font-weight: 700; margin-bottom: 24px; }
+
+.btn {
+  display: inline-block;
+  background: #fff;
+  color: var(--accent);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { transform: translateY(-1px); }
+
+/* 본문 카드 */
+main {
+  max-width: 720px;
+  margin: -24px auto 0;
+  padding: 0 16px 48px;
+  display: grid;
+  gap: 20px;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(60, 40, 140, 0.08);
+}
+.card h2 { margin-top: 0; font-size: 1.3rem; }
+
+.info-list div { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eee; }
+.info-list div:last-child { border-bottom: none; }
+.info-list dt { min-width: 90px; font-weight: 700; }
+.info-list dd { margin: 0; color: var(--muted); }
+
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { padding: 8px 0; }
+.time {
+  display: inline-block;
+  min-width: 56px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+details { padding: 10px 0; border-bottom: 1px solid #eee; }
+details:last-child { border-bottom: none; }
+summary { cursor: pointer; font-weight: 600; }
+details p { color: var(--muted); margin: 8px 0 0; }
+
+/* 신청 폼 */
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 6px; font-weight: 600; }
+input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+form .btn { background: var(--accent); color: #fff; justify-self: start; }
+form .btn:hover { background: var(--accent-dark); }
+form .btn:disabled { opacity: 0.6; cursor: wait; }
+.form-message { color: var(--accent); font-weight: 600; min-height: 1.6em; }
+.form-message.error { color: #d33a3a; }
+
+footer { text-align: center; color: var(--muted); padding: 24px 16px; font-size: 0.9rem; }

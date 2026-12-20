@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>바이브코딩 첫 모임</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">VIBE CODING MEETUP #1</p>
+    <h1>바이브코딩 첫 모임</h1>
+    <p class="lead">코드를 몰라도 괜찮아요. AI와 대화하며 함께 첫 프로젝트를 만들어 봐요.</p>
+    <p class="countdown" id="countdown">모임까지 계산 중…</p>
+    <a class="btn" href="#signup">참가 신청하기</a>
+  </header>
+
+  <main>
+    <section class="card" id="info">
+      <h2>모임 정보</h2>
+      <dl class="info-list">
+        <div><dt>📅 일시</dt><dd>2026년 12월 20일 (일) 오후 2시 ~ 5시</dd></div>
+        <div><dt>📍 장소</dt><dd>장소 미정 (확정 후 안내)</dd></div>
+        <div><dt>👥 인원</dt><dd>최대 12명</dd></div>
+        <div><dt>💻 준비물</dt><dd>노트북, 충전기, 만들어 보고 싶은 아이디어 하나</dd></div>
+      </dl>
+    </section>
+
+    <section class="card" id="schedule">
+      <h2>진행 순서</h2>
+      <ol class="timeline">
+        <li><span class="time">14:00</span> 인사 &amp; 바이브코딩 소개</li>
+        <li><span class="time">14:30</span> 함께 따라 하기: AI로 첫 웹페이지 만들기</li>
+        <li><span class="time">15:30</span> 쉬는 시간</li>
+        <li><span class="time">15:45</span> 각자 아이디어로 미니 프로젝트</li>
+        <li><span class="time">16:30</span> 결과 공유 &amp; 마무리</li>
+      </ol>
+    </section>
+
+    <section class="card" id="faq">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>코딩을 전혀 몰라도 되나요?</summary>
+        <p>네! 바이브코딩은 AI에게 말로 설명하며 만드는 방식이라 처음이어도 괜찮아요.</p>
+      </details>
+      <details>
+        <summary>참가비가 있나요?</summary>
+        <p>첫 모임은 무료입니다.</p>
+      </details>
+      <details>
+        <summary>어떤 AI 도구를 쓰나요?</summary>
+        <p>Claude 같은 AI 코딩 도구를 사용해요. 계정 준비 방법은 신청 후 따로 안내드려요.</p>
+      </details>
+    </section>
+
+    <section class="card" id="signup">
+      <h2>참가 신청</h2>
+      <form id="signup-form">
+        <label>이름<input type="text" name="name" required /></label>
+        <label>만들어 보고 싶은 것 (선택)<input type="text" name="idea" placeholder="예: 내 독서 기록 페이지" /></label>
+        <button type="submit" class="btn">신청하기</button>
+      </form>
+      <p class="form-message" id="form-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 바이브코딩 모임</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
